@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRB Foundation Diagnostic — Days 1–3</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="container">
+  <div id="prep-app"></div>
+  <footer>
+    <!-- VERIFIED: all 24 answers dual-computed & distractor-checked 2026-11-26 -->
+    <p>CEN 08/2026 Foundation Diagnostic · Unseen variants only (zero overlap with Day 1 drill sheet or flashcards) · Results auto-save when served via <code>scripts/prep_server.py</code>.</p>
+    <div class="nav-links">
+      <a href="../07_Fraction_Percentage_Master_Chart.md">Fraction Chart</a>
+      <a href="../08_Foundation_Flashcards.html">Foundation Flashcards</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/prep-engine.js"></script>
+<script>
+const QUESTIONS = [
+  // ── Table Recall (benchmark 5 s) — unseen variants ──
+  // VERIFIED: 10*7+4*7 = 98; 7*(10+4) = 98 (2026-11-26)
+  { id: 1, tp: 'Table Recall', bm: 5, q: '14 × 7 = ?', opts: ['84', '91', '98', '105'], ans: '98', m: '10×7 = 70, 4×7 = 28 → 70 + 28 = 98 (or 7×14 = 7×2×7 = 98)' },
+  // VERIFIED: 20*8-3*8 = 136; 10*8+7*8 = 136 (2026-11-26)
+  { id: 2, tp: 'Table Recall', bm: 5, q: '17 × 8 = ?', opts: ['126', '128', '136', '144'], ans: '136', m: '20×8 − 3×8 = 160 − 24 = 136 (or 80 + 56 = 136)' },
+  // VERIFIED: 20*7-2*7 = 126; 9*14 = 126 (2026-11-26)
+  { id: 3, tp: 'Table Recall', bm: 5, q: '18 × 7 = ?', opts: ['116', '126', '132', '142'], ans: '126', m: '20×7 − 2×7 = 140 − 14 = 126 (or 9×2×7 = 9×14 = 126)' },
+  // VERIFIED: 13*10-13 = 117; 90+27 = 117 (2026-11-26)
+  { id: 4, tp: 'Table Recall', bm: 5, q: '13 × 9 = ?', opts: ['108', '114', '117', '121'], ans: '117', m: '13×10 − 13 = 130 − 13 = 117 (or 90 + 27 = 117)' },
+  // VERIFIED: 16*10-16 = 144; 8*9*2 = 144 (2026-11-26)
+  { id: 5, tp: 'Table Recall', bm: 5, q: '16 × 9 = ?', opts: ['134', '136', '144', '152'], ans: '144', m: '16×10 − 16 = 144 (or double 8×9 = 72×2 = 144)' },
+  // VERIFIED: 20*8-8 = 152; 10*8+9*8 = 152 (2026-11-26)
+  { id: 6, tp: 'Table Recall', bm: 5, q: '19 × 8 = ?', opts: ['142', '148', '152', '162'], ans: '152', m: '20×8 − 8 = 160 − 8 = 152 (or 80 + 72 = 152)' },
+
+  // ── Squares & Roots (benchmark 8 s) — unseen variants ──
+  // VERIFIED: 16*16 = 256; 2^8 = 256 (2026-11-26)
+  { id: 7, tp: 'Squares & Roots', bm: 8, q: '16² = ?', opts: ['236', '246', '256', '266'], ans: '256', m: '(15+1)² = 225 + 30 + 1 = 256 (or 2⁸ = 256)' },
+  // VERIFIED: (20-2)^2 = 400-80+4 = 324; 18*18 = 324 (2026-11-26)
+  { id: 8, tp: 'Squares & Roots', bm: 8, q: '18² = ?', opts: ['314', '324', '334', '344'], ans: '324', m: '(20−2)² = 400 − 80 + 4 = 324' },
+  // VERIFIED: (20-1)^2 = 400-40+1 = 361; 19*19 = 361 (2026-11-26)
+  { id: 9, tp: 'Squares & Roots', bm: 8, q: '19² = ?', opts: ['341', '351', '361', '371'], ans: '361', m: '(20−1)² = 400 − 40 + 1 = 361' },
+  // VERIFIED: 24*24 = 576; (25-1)^2 = 625-50+1 = 576 (2026-11-26)
+  { id: 10, tp: 'Squares & Roots', bm: 8, q: '√576 = ?', opts: ['22', '24', '26', '28'], ans: '24', m: 'Between 20² (400) and 25² (625); ends in 6 → 24² = 576' },
+
+  // ── Fast Multipliers & Division (benchmark 12 s) — unseen variants ──
+  // VERIFIED: 74*5 = 37*10 = 370; 70*5+4*5 = 370 (2026-11-26)
+  { id: 11, tp: 'Fast Multipliers', bm: 12, q: '74 × 5 = ?', opts: ['350', '360', '370', '380'], ans: '370', m: 'Halve 74 → 37, append 0 → 370' },
+  // VERIFIED: 44*25 = 11*100 = 1100; 44*20+44*5 = 880+220 = 1100 (2026-11-26)
+  { id: 12, tp: 'Fast Multipliers', bm: 12, q: '44 × 25 = ?', opts: ['1000', '1050', '1100', '1150'], ans: '1100', m: 'Divide by 4: 44÷4 = 11, append 00 → 1100' },
+  // VERIFIED: 38*50 = 19*100 = 1900; 40*50-2*50 = 1900 (2026-11-26)
+  { id: 13, tp: 'Fast Multipliers', bm: 12, q: '38 × 50 = ?', opts: ['1700', '1800', '1900', '2000'], ans: '1900', m: 'Halve 38 → 19, append 00 → 1900' },
+  // VERIFIED: 180/8 = 45/2 = 22.5; 22.5*8 = 180 (2026-11-26)
+  { id: 14, tp: 'Fast Multipliers', bm: 12, q: '180 ÷ 8 = ?', opts: ['21.5', '22.5', '23.5', '24.5'], ans: '22.5', m: 'Halve 3 times: 180 → 90 → 45 → 22.5' },
+
+  // ── Fraction ↔ Percentage (benchmark 10 s) — unseen variants ──
+  // VERIFIED: 5/8 * 100 = 500/8 = 62.5%; 5 * 12.5% = 62.5% (2026-11-26)
+  { id: 15, tp: 'Fraction ↔ %', bm: 10, q: '5/8 as an exact percentage?', opts: ['57.5%', '60.5%', '62.5%', '67.5%'], ans: '62.5%', m: '1/8 = 12.5% → 5×12.5% = 62.5% (or 50% + 12.5%)' },
+  // VERIFIED: 100/16 = 25/4 = 6.25%; half of 12.5% = 6.25% (2026-11-26)
+  { id: 16, tp: 'Fraction ↔ %', bm: 10, q: '1/16 as an exact percentage?', opts: ['5.25%', '6.25%', '7.25%', '8.25%'], ans: '6.25%', m: 'Half of 1/8 (12.5%) = 6.25%' },
+  // VERIFIED: (1/6)*540 = 90; 90*6 = 540 (2026-11-26)
+  { id: 17, tp: 'Fraction ↔ %', bm: 10, q: '16.66% (1/6) of 540 = ?', opts: ['75', '80', '90', '96'], ans: '90', m: '16.66% = 1/6 → 540 ÷ 6 = 90' },
+  // VERIFIED: (1/7)*350 = 50; 50*7 = 350 (2026-11-26)
+  { id: 18, tp: 'Fraction ↔ %', bm: 10, q: '14.28% (1/7) of 350 = ?', opts: ['42', '49', '50', '56'], ans: '50', m: '14.28% = 1/7 → 350 ÷ 7 = 50' },
+
+  // ── Cancellation & Ratio (benchmark 20 s) — unseen variants ──
+  // VERIFIED: (21/7)*16 = 3*16 = 48; 336/7 = 48 (2026-11-26)
+  { id: 19, tp: 'Cancellation & Ratio', bm: 20, q: '(21 × 16) ÷ 7 = ?', opts: ['42', '48', '54', '56'], ans: '48', m: 'Cancel 21 ÷ 7 = 3 first → 3 × 16 = 48' },
+  // VERIFIED: (27/9)*(20/4) = 3*5 = 15; 540/36 = 15 (2026-11-26)
+  { id: 20, tp: 'Cancellation & Ratio', bm: 20, q: '(27 × 20) ÷ (9 × 4) = ?', opts: ['12', '15', '18', '21'], ans: '15', m: 'Cancel pairs: (27÷9) × (20÷4) = 3 × 5 = 15' },
+  // VERIFIED: gcd(54,72)=18 -> 54/18=3, 72/18=4 (2026-11-26)
+  { id: 21, tp: 'Cancellation & Ratio', bm: 20, q: 'Simplify ratio 54 : 72', opts: ['2 : 3', '3 : 4', '4 : 5', '5 : 6'], ans: '3 : 4', m: 'HCF(54, 72) = 18 → 54÷18 : 72÷18 = 3 : 4' },
+
+  // ── Number Rules (benchmark 15 s) — unseen variants ──
+  // VERIFIED: 83 has no divisor <=9 (2,3,5,7); 87=3*29, 91=7*13, 93=3*31 (2026-11-26)
+  { id: 22, tp: 'Number Rules', bm: 15, q: 'Which number is prime?', opts: ['83', '87', '91', '93'], ans: '83', m: '87 = 3×29, 91 = 7×13, 93 = 3×31. Test 83 against primes ≤ 9 (2,3,5,7): none divide → 83 is prime.' },
+  // VERIFIED: 15=3*5, 28=2^2*7, gcd(15,28)=1 (2026-11-26)
+  { id: 23, tp: 'Number Rules', bm: 15, q: 'Are 15 and 28 co-prime?', opts: ['Yes, their HCF = 1', 'Yes, their sum = 43', 'No, 28 is not prime', 'No, neither is prime'], ans: 'Yes, their HCF = 1', m: '15 = 3×5 and 28 = 2²×7 share no prime factor → HCF = 1 → co-prime pair (neither number needs to be prime).' },
+  // VERIFIED: 1 has exactly 1 divisor (itself), odd (1 mod 2 = 1), prime needs 2 divisors (2026-11-26)
+  { id: 24, tp: 'Number Rules', bm: 15, q: 'Which statement about 1 is true?', opts: ['Odd; neither prime nor composite', 'Odd; smallest prime whole number', 'Even; neither prime nor composite', 'Odd; composite with factor itself'], ans: 'Odd; neither prime nor composite', m: '1 leaves remainder 1 ÷ 2 (odd), has only 1 factor (prime needs exactly 2 distinct factors), so 1 is neither prime nor composite.' },
+];
+
+RRBPrepEngine.init({
+  mode: 'diagnose',
+  topicSlug: 'foundation-days-1-3',
+  title: 'Foundation Diagnostic (Days 1–3)',
+  subtitle: '24 Unseen Variants · Cold Recall · Topic-Specific Benchmarks',
+  passPct: 0.8,
+  questions: QUESTIONS,
+  nextStepPass: 'Days 1–3 Proficiency met. Schedule separate-session Independence check and begin Day 4 (Divisibility Rules, LCM & HCF).',
+  nextStepFail: 'Flag missed foundation strands in-remediation; pair a targeted 10-min repair drill with Day 4 (Divisibility Rules, LCM & HCF).',
+});
+</script>
+</body>
+</html>
