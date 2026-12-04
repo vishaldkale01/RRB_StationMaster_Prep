@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference: Foundation Recovery Cheat Sheet (CEN 08/2026)</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+  @media print {
+    body { padding: 0.5rem; font-size: 13px; background: #fff; }
+    .nav-links { display: none; }
+  }
+  table.ref-tbl { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.92rem; }
+  table.ref-tbl th, table.ref-tbl td { border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; }
+  table.ref-tbl th { background: #f6f8fa; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="lesson-tag">Reference Sheet · Foundation Recovery</span>
+    <h1>Mental Arithmetic Recovery Rules</h1>
+    <p class="subtitle">Compressed invariants replacing blind guessing on Tables 12–19, Squares 16–25, Co-Prime pairs, and Halving anchors.</p>
+  </header>
+
+  <h2>1. Tables 12–19: Two-Step Pivot Rules</h2>
+  <p>Never pull a shaky product from memory under clock pressure. Compute from <code>10n</code> or <code>20n</code> in one addition or subtraction:</p>
+  <table class="ref-tbl">
+    <thead>
+      <tr><th>Table</th><th>Invariant Rule</th><th>Example</th><th>Diagnostic Trap Fixed</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>12–15</strong></td><td><code>10n + kn</code> (for <code>14</code>, double <code>7n</code>)</td><td><code>14 × 7 = 70 + 28 = 98</code></td><td>Stopped guessing <code>105</code></td></tr>
+      <tr><td><strong>16</strong></td><td>Double <code>8n</code> (or <code>10n + 6n</code>)</td><td><code>16 × 9 = 2 × 72 = 144</code></td><td>Stopped guessing <code>136</code></td></tr>
+      <tr><td><strong>17</strong></td><td><code>20n − 3n</code></td><td><code>17 × 8 = 160 − 24 = 136</code></td><td>Stopped guessing <code>126</code></td></tr>
+      <tr><td><strong>18</strong></td><td><code>20n − 2n</code></td><td><code>18 × 7 = 140 − 14 = 126</code></td><td>Stopped guessing <code>142</code></td></tr>
+      <tr><td><strong>19</strong></td><td><code>20n − n</code></td><td><code>19 × 8 = 160 − 8 = 152</code></td><td>Stopped subtracting wrong tens</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Base-20 Squares (16–25) &amp; Square Root Disambiguation</h2>
+  <p>Using <code>(20 ± k)² = 400 ± 40k + k²</code> fixes the <strong>tens digit</strong> every time (your units digits were already right):</p>
+  <table class="ref-tbl">
+    <thead>
+      <tr><th>n</th><th>Base-20 Formula</th><th>Value</th><th>Root Midpoint Trap (<code>25² = 625</code>)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>16</strong></td><td><code>(20 − 4)² = 400 − 160 + 16</code></td><td><strong>256</strong></td><td><code>√256</code>: between <code>10² (100)</code> and <code>15² (225)</code>? No, <code>&gt;225</code> → <strong>16</strong> (not 14)</td></tr>
+      <tr><td><strong>17</strong></td><td><code>(20 − 3)² = 400 − 120 + 9</code></td><td><strong>289</strong></td><td><code>√289</code>: <code>&gt;15² (225)</code>, ends in <code>9</code> → <strong>17</strong> (not 13)</td></tr>
+      <tr><td><strong>18</strong></td><td><code>(20 − 2)² = 400 − 80 + 4</code></td><td><strong>324</strong></td><td><code>√324</code>: <code>&gt;15² (225)</code> and <code>&lt;20² (400)</code>, ends in <code>4</code> → <strong>18</strong> (not 12)</td></tr>
+      <tr><td><strong>19</strong></td><td><code>(20 − 1)² = 400 − 40 + 1</code></td><td><strong>361</strong></td><td><code>√361</code>: <code>&gt;15² (225)</code> and <code>&lt;20² (400)</code>, ends in <code>1</code> → <strong>19</strong> (not 11)</td></tr>
+      <tr><td><strong>21–24</strong></td><td><code>400 + 40k + k²</code></td><td><strong>441, 484, 529, 576</strong></td><td>All sit in <code>(20², 25²) = (400, 625)</code> — e.g. <code>576 &lt; 625 ⇒ √576 = 24</code> (not 26!)</td></tr>
+    </tbody>
+  </table>
+  <p><small>Source: NCERT Class 8 Mathematics, Ch. 6 ("Squares and Square Roots") — perfect squares end only in <code>0, 1, 4, 5, 6, 9</code>; test the midpoint ending in <code>5</code> to pick between the two candidate roots.</small></p>
+
+  <h2>3. Co-Prime Pairs, Halving Anchors &amp; Cancellation</h2>
+  <div class="rule-grid">
+    <div class="rule-card">
+      <div class="rule-num">Co-Prime Pair Rule</div>
+      <div class="rule-desc">Two integers are co-prime iff <code>HCF(a, b) = 1</code>. <strong>Neither number needs to be prime</strong> (e.g., <code>15 = 3×5</code> and <code>28 = 2²×7</code> share no factor → co-prime). <em>Source: NCERT Class 6 Ch. 3.</em></div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">×50 &amp; 1/16 Halving</div>
+      <div class="rule-desc"><code>n × 50 = (n ÷ 2) × 100</code> (<code>38 × 50 = 19 × 100 = 1900</code>).<br><code>1/16 = half of 1/8 = 12.5% ÷ 2 = 6.25%</code>.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Cancel First, Multiply Last</div>
+      <div class="rule-desc">In <code>(21 × 16) ÷ 7</code>, divide <code>21 ÷ 7 = 3</code> first, then compute <code>3 × 16 = 48</code> via <code>3 × 10 + 3 × 6</code>.</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Sources: <a href="../CEN_08_2026_StationMaster.pdf">CEN 08/2026 Notification</a> · NCERT Class 6 Ch. 3 &amp; Class 8 Ch. 6 · <a href="../07_Fraction_Percentage_Master_Chart.md">Fraction Master Chart</a></p>
+    <div class="nav-links">
+      <a href="../lessons/0002-teach-foundation-recovery.html">← Lesson 0002: Foundation Recovery</a>
+      <a href="../lessons/0003-drill-foundation-repair.html">Next: Timed Repair Drill 0003 →</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

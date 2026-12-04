@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference: Divisibility Rules &amp; Prime Sieve (CEN 08/2026)</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+  @media print {
+    body { padding: 0.5rem; font-size: 13px; background: #fff; }
+    .nav-links { display: none; }
+  }
+  table.ref-tbl { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.92rem; }
+  table.ref-tbl th, table.ref-tbl td { border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; }
+  table.ref-tbl th { background: #f6f8fa; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="lesson-tag">Reference Sheet · Day 4 Part 1</span>
+    <h1>Divisibility Rules &amp; Prime Check Shortcut</h1>
+    <p class="subtitle">Grouped by invariant family for instant recall without long division (NCERT Class 6 Ch. 3).</p>
+  </header>
+
+  <h2>1. The Four Divisibility Families</h2>
+  <table class="ref-tbl">
+    <thead>
+      <tr><th>Divisor</th><th>Invariant Test</th><th>Quick Example</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>2 / 4 / 8</strong></td><td>Last <strong>1 / 2 / 3 digits</strong> divisible by <code>2 / 4 / 8</code> (since <code>10=2×5</code>, <code>100=4×25</code>, <code>1000=8×125</code>)</td><td><code>6312</code> → <code>312 ÷ 8 = 39</code> ✓</td></tr>
+      <tr><td><strong>5 / 10</strong></td><td>Units digit is <code>0 or 5</code> (for 5) / <code>0</code> (for 10)</td><td><code>3055 ÷ 5</code> ✓</td></tr>
+      <tr><td><strong>3 / 9</strong></td><td><strong>Sum of digits</strong> divisible by <code>3 / 9</code> (since <code>10 ≡ 1 mod 9</code>)</td><td><code>7443 → 7+4+4+3=18</code> (÷9 ✓)</td></tr>
+      <tr><td><strong>11</strong></td><td><code>|(Sum of odd places from right) − (Sum of even places from right)|</code> is <code>0</code> or multiple of <code>11</code></td><td><code>3927</code> → <code>(7+9)−(2+3) = 11</code> ✓</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Co-Prime Product Rule (Composite Divisors)</h2>
+  <div class="callout tip">
+    <div class="callout-title">Rule: Factors Must Be Co-Prime (HCF = 1)</div>
+    <p style="margin:0">A number divisible by two <strong>co-prime</strong> numbers <code>a</code> and <code>b</code> is divisible by <code>a × b</code>.<br>
+    • <strong>÷ 6:</strong> Test <code>2</code> and <code>3</code> (<code>HCF = 1</code>).<br>
+    • <strong>÷ 12:</strong> Test <code>3</code> and <code>4</code> (<code>HCF = 1</code>) — <em>never</em> <code>2</code> and <code>6</code>!<br>
+    • <strong>÷ 24 / ÷ 36 / ÷ 72:</strong> Test <code>3 &amp; 8</code> / <code>4 &amp; 9</code> / <code>8 &amp; 9</code>.</p>
+  </div>
+
+  <h2>3. Fast Prime Check for Numbers &lt; 100</h2>
+  <p>Because <code>√100 = 10</code>, any composite number below 100 has a prime factor in <code>{2, 3, 5, 7}</code>:</p>
+  <ol>
+    <li>Skip if units digit is even or <code>0, 5</code> (eliminates <code>2, 5</code>).</li>
+    <li>Check <strong>digit sum ÷ 3</strong> immediately — catches exam traps like <code>51 (6)</code>, <code>57 (12)</code>, <code>87 (15)</code>, <code>93 (12)</code>.</li>
+    <li>Check <strong>÷ 7</strong> (split off <code>70</code> or <code>140</code>) — catches traps like <code>119 = 70 + 49</code> and <code>49</code>.</li>
+  </ol>
+
+  <footer>
+    <p>Sources: NCERT Class 6 Mathematics Ch. 3 ("Playing with Numbers") · <a href="../CEN_08_2026_StationMaster.pdf">CEN 08/2026 Para 15.1</a></p>
+    <div class="nav-links">
+      <a href="../lessons/0004-teach-divisibility-rules.html">← Lesson 0004: Divisibility Rules</a>
+      <a href="./foundation-recovery.html">Foundation Recovery Sheet</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

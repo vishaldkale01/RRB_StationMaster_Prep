@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 0002: Foundation Recovery (Tables, Base-20 Squares &amp; Co-Primes)</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="lesson-tag">TEACH · Remediation Escalation (Days 1–3 Gaps)</span>
+    <h1>Stop Guessing: Pivot Rules for Tables, Squares &amp; Co-Primes</h1>
+    <p class="subtitle">Re-teaching the three recurring error clusters from Diagnostic 0001 using 2-step invariants instead of brittle memory recall.</p>
+  </header>
+
+  <div class="callout warning">
+    <div class="callout-title">Why This Matters on CEN 08/2026</div>
+    <p style="margin:0">In CBT (<a href="../CEN_08_2026_StationMaster.pdf">CEN 08/2026 Para 15.1</a>), <strong>60/100 marks</strong> depend on Basic Science, Maths &amp; Data Interpretation with strict <strong>−1/3 negative marking</strong>. Clicking a 3-second guess like <code>16² = 236</code> or <code>√576 = 26</code> costs <code>1.33</code> marks against a candidate who spends <strong>4–6 seconds</strong> running a deterministic check.</p>
+  </div>
+
+  <h2>1. Core Invariant A — Tables 12–19 Pivot Recovery</h2>
+  <p>On Diagnostic 0001, table recall was <code>0/6</code> at <code>7.1 s</code> because partial memory gave off-by-10 answers (<code>19×8 → 142</code>, <code>16×9 → 136</code>). Never guess a single number—always compute from <strong>10n</strong> or <strong>20n</strong>:</p>
+  <ul>
+    <li><strong>12–15:</strong> Split at 10 → <code>(10 + k) × n = 10n + kn</code>. (For <code>14</code>, doubling <code>7n</code> is also safe.)</li>
+    <li><strong>16:</strong> Double the 8-table → <code>16 × n = 2 × (8 × n)</code>.</li>
+    <li><strong>17–19:</strong> Subtract from <code>20n</code> → <code>17n = 20n − 3n</code>, <code>18n = 20n − 2n</code>, <code>19n = 20n − n</code>.</li>
+  </ul>
+
+  <div class="rule-grid">
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 1: 17 × 9</div>
+      <div class="rule-desc">
+        Step 1: Pivot from <code>20 × 9 = 180</code>.<br>
+        Step 2: Subtract <code>3 × 9 = 27</code> → <code>180 − 27 = <strong>153</strong></code>.<br>
+        <small>Cross-check: <code>90 + 63 = 153</code>.</small>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 2: 14 × 8</div>
+      <div class="rule-desc">
+        Step 1: <code>10 × 8 = 80</code> and <code>4 × 8 = 32</code>.<br>
+        Step 2: <code>80 + 32 = <strong>112</strong></code> (or double <code>7×8 = 56</code>).<br>
+        <small>Notice zero guesswork in the tens digit.</small>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. Core Invariant B — Base-20 Squares &amp; Midpoint Root Trap</h2>
+  <p>Your diagnostic guesses (<code>16²→236</code>, <code>18²→314</code>, <code>19²→371</code>) always got the <strong>units digit</strong> right and missed the <strong>tens digit</strong>. Use the algebraic identity <code>(20 ± k)² = 400 ± 40k + k²</code> to lock the hundreds and tens digits first:</p>
+  <ul>
+    <li><strong>Below 20:</strong> Subtract <code>40k</code> from <code>400</code>, then add <code>k²</code>. Example: <code>16 = 20 − 4</code> → <code>400 − 160 + 16 = 240 + 16 = <strong>256</strong></code>.</li>
+    <li><strong>Above 20:</strong> Add <code>40k</code> to <code>400</code>, then add <code>k²</code>. Example: <code>24 = 20 + 4</code> → <code>400 + 160 + 16 = <strong>576</strong></code>.</li>
+    <li><strong>Square Root Midpoint Trap:</strong> Per <em>NCERT Class 8 Ch. 6 ("Squares and Square Roots")</em>, two numbers in each decade share the same ending digit (e.g., <code>24²</code> and <code>26²</code> both end in <code>6</code>). Always compare against the midpoint ending in <code>5</code> (<code>15² = 225</code>, <code>25² = 625</code>).</li>
+  </ul>
+
+  <div class="rule-grid">
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 3: 17²</div>
+      <div class="rule-desc">
+        Distance from 20: <code>k = −3</code>.<br>
+        <code>400 − 40(3) + 3² = 400 − 120 + 9 = <strong>289</strong></code>.<br>
+        <small>Sanity check: between <code>15² (225)</code> and <code>20² (400)</code>.</small>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 4: √676</div>
+      <div class="rule-desc">
+        Between <code>20² (400)</code> and <code>30² (900)</code>; ends in <code>6</code> → candidate is <code>24</code> or <code>26</code>.<br>
+        Compare with midpoint <code>25² = 625</code>: since <code>676 &gt; 625</code>, the root is <strong>26</strong>. (Whereas <code>576 &lt; 625 ⇒ 24</code>!)
+      </div>
+    </div>
+  </div>
+
+  <h2>3. Core Invariant C — Co-Prime Pairs &amp; Halving Anchors</h2>
+  <p>Per <em>NCERT Class 6 Ch. 3 ("Playing with Numbers")</em>, two integers are <strong>co-prime</strong> when their only common factor is <code>1</code> (<code>HCF = 1</code>). Being co-prime is a <strong>pair relationship</strong>—neither number needs to be prime itself! Meanwhile, halving powers of 2 removes decimal and zero slips.</p>
+
+  <div class="rule-grid">
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 5: Are 14 and 27 co-prime?</div>
+      <div class="rule-desc">
+        Prime factors: <code>14 = 2 × 7</code> and <code>27 = 3³</code>.<br>
+        They share zero prime factors → <code>HCF(14, 27) = 1</code> → <strong>Yes, co-prime</strong> (even though both are composite).
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 6: 46 × 50 &amp; 1/16</div>
+      <div class="rule-desc">
+        <code>46 × 50 = (46 ÷ 2) × 100 = 23 × 100 = <strong>2300</strong></code>.<br>
+        <code>1/16 = half of 1/8 = 12.5% ÷ 2 = <strong>6.25%</strong></code>.
+      </div>
+    </div>
+  </div>
+
+  <h2>4. Check Your Grasp (5 Timed Unseen Questions)</h2>
+  <p>Apply the pivot rules above—never guess in 2 seconds just to beat the clock. You have plenty of time to compute two clean steps.</p>
+  <div id="prep-app"></div>
+
+  <footer>
+    <!-- VERIFIED: all 5 answers dual-computed & distractor-checked 2026-12-02 -->
+    <p>Sources: <a href="../CEN_08_2026_StationMaster.pdf">CEN 08/2026 Para 15.1</a> · NCERT Class 6 Ch. 3 &amp; Class 8 Ch. 6 · <a href="../reference/foundation-recovery.html">Foundation Recovery Cheat Sheet</a></p>
+    <p><em>Stuck on any rule? Ask the coach in chat before moving to the repair drill.</em></p>
+    <div class="nav-links">
+      <a href="../reference/foundation-recovery.html">Reference Cheat Sheet</a>
+      <a href="./0003-drill-foundation-repair.html">Next: Foundation Repair Drill →</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/prep-engine.js"></script>
+<script>
+const QUESTIONS = [
+  // VERIFIED: 20*9-2*9 = 180-18 = 162; 9*18 = 81*2 = 162 (2026-12-02)
+  { id: 1, tp: 'Table Recovery', bm: 8, q: '18 × 9 = ?', opts: ['144', '154', '162', '172'], ans: '162', m: '20×9 − 2×9 = 180 − 18 = 162 (or 9×2×9 = 81×2 = 162)' },
+  // VERIFIED: 18*18 = (20-2)^2 = 400-80+4 = 324; >15^2(225) & <20^2(400), ends in 4 (2026-12-02)
+  { id: 2, tp: 'Base-20 Squares', bm: 10, q: '√324 = ?', opts: ['16', '18', '22', '28'], ans: '18', m: '324 lies between 15² (225) and 20² (400), ending in 4 → 18 (check: 400 − 80 + 4 = 324)' },
+  // VERIFIED: 16=2^4, 27=3^3, gcd(16,27)=1 (2026-12-02)
+  { id: 3, tp: 'Number Rules', bm: 15, q: 'Are 16 and 27 co-prime?', opts: ['Yes, their HCF = 1', 'Yes, both are odd', 'No, 16 is even here', 'No, 27 is not prime'], ans: 'Yes, their HCF = 1', m: '16 = 2⁴ and 27 = 3³ share no prime factor → HCF(16, 27) = 1 → co-prime pair (neither needs to be prime).' },
+  // VERIFIED: 3 * (1/16) = 3 * 6.25% = 18.75%; 300/16 = 75/4 = 18.75% (2026-12-02)
+  { id: 4, tp: 'Halving Anchors', bm: 12, q: '3/16 as an exact percentage?', opts: ['16.75%', '18.25%', '18.75%', '21.75%'], ans: '18.75%', m: '1/16 = half of 1/8 = 6.25% → 3 × 6.25% = 18.75%' },
+  // VERIFIED: (48/2)*100 = 2400; 50*50-2*50 = 2400 (2026-12-02)
+  { id: 5, tp: 'Halving Anchors', bm: 12, q: '48 × 50 = ?', opts: ['2200', '2300', '2400', '2500'], ans: '2400', m: 'Halve 48 → 24, append 00 → 2400' },
+];
+
+RRBPrepEngine.init({
+  mode: 'teach',
+  topicSlug: 'foundation-recovery',
+  title: 'Lesson 0002: Foundation Recovery Quiz',
+  subtitle: '5 Unseen Questions · Apply Pivot & Midpoint Rules (Do Not Guess)',
+  passPct: 0.8,
+  questions: QUESTIONS,
+  nextStepPass: 'Recovery check passed! Now lock in speed & accuracy on the 12-question Repair Drill (lessons/0003-drill-foundation-repair.html).',
+  nextStepFail: 'Re-read the two-step pivot rule in reference/foundation-recovery.html and repeat this 5Q check before starting Drill 0003.',
+});
+</script>
+</body>
+</html>

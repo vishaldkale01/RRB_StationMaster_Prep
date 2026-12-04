@@ -68,3 +68,36 @@
 | 10 Nov | Multi-step cancel $\frac{14 \times 30}{7}$ | Misread | Misread 30 as 36 ($2 \times 36 = 72$). Rule: Double-check operand digits before multiplying. |
 | 10 Nov | Decimal Division ($140 \div 8$) | Calculation Error | Wrote 175 omitting decimal point. Rule: Halve 3 times: $140 \rightarrow 70 \rightarrow 35 \rightarrow 17.5$. Sanity check magnitude! |
 | 10 Nov | Co-Prime Numbers (8 and 9) | Concept Gap | Thought 8 cannot be co-prime because 2 divides 8. Rule: Co-prime is a PAIR property ($HCF=1$; fraction cannot be simplified), not an individual property. |
+
+---
+
+## 🔬 Verified Session Results (Auto-Saved)
+
+| Date | Mode | Topic | Score | Avg Time | Proficiency | Record |
+|:---|:---|:---|:---:|:---:|:---:|:---|
+| 2026-12-02 | diagnose | Foundation Diagnostic (Days 1–3) | 8/24 (33%) | 6.94 s | NOT MET | `learning-records/0003-diagnose-foundation-days-1-3.md` |
+| 2026-12-02 | Table Recall: `13 × 9 = ?` | Time collapse | Picked `121` vs `117` (5.85s). Learner reasoning: No note provided |
+| 2026-12-02 | Number Rules: `Are 15 and 28 co-prime?` | Rule gap | Picked `No, neither is prime` vs `Yes, their HCF = 1` (11.33s). Learner reasoning: No note provided |
+| 2026-12-02 | Table Recall: `16 × 9 = ?` | Rule gap | Picked `136` vs `144` (4.09s). Learner reasoning: No note provided |
+| 2026-12-02 | Table Recall: `19 × 8 = ?` | Calculation slip | Picked `142` vs `152` (8.49s). Learner reasoning: No note provided |
+| 2026-12-02 | Table Recall: `18 × 7 = ?` | Rule gap | Picked `142` vs `126` (10.61s). Learner reasoning: No note provided |
+| 2026-12-02 | Table Recall: `17 × 8 = ?` | Rule gap | Picked `126` vs `136` (9.14s). Learner reasoning: No note provided |
+| 2026-12-02 | Fast Multipliers: `38 × 50 = ?` | Rule gap | Picked `2000` vs `1900` (6.05s). Learner reasoning: No note provided |
+| 2026-12-02 | Squares & Roots: `19² = ?` | Rule gap | Picked `371` vs `361` (12.33s). Learner reasoning: No note provided |
+| 2026-12-02 | Squares & Roots: `16² = ?` | Rule gap | Picked `236` vs `256` (4.17s). Learner reasoning: No note provided |
+| 2026-12-02 | Fraction ↔ %: `1/16 as an exact percentage?` | Rule gap | Picked `7.25%` vs `6.25%` (6.4s). Learner reasoning: No note provided |
+| 2026-12-02 | Table Recall: `14 × 7 = ?` | Rule gap | Picked `105` vs `98` (4.36s). Learner reasoning: No note provided |
+| 2026-12-02 | Squares & Roots: `18² = ?` | Rule gap | Picked `314` vs `324` (3.6s). Learner reasoning: No note provided |
+| 2026-12-02 | Fraction ↔ %: `14.28% (1/7) of 350 = ?` | Rule gap | Picked `42` vs `50` (2.44s). Learner reasoning: No note provided |
+| 2026-12-02 | Number Rules: `Which number is prime?` | Rule gap | Picked `87` vs `83` (3.5s). Learner reasoning: No note provided |
+| 2026-12-02 | Cancellation & Ratio: `(21 × 16) ÷ 7 = ?` | Rule gap | Picked `56` vs `48` (6.89s). Learner reasoning: No note provided |
+| 2026-12-02 | Squares & Roots: `√576 = ?` | Rule gap | Picked `26` vs `24` (2.29s). Learner reasoning: No note provided |
+
+## 🔁 Recurring Pattern Prevention Rules (2026-12-02 Error Analysis)
+
+| Recurring Cluster | Occurrences (28 Oct + 10 Nov + 02 Dec) | Action Taken | 1-Line Prevention Rule |
+|:---|:---:|:---|:---|
+| Tables 12–20 (`0/6`, avg 7.1s) | 11 (3+ escalation) | Re-teach (`0002`) + Repair drill (`0003`) | Split `12–15` as `10n + kn`, double `8n` for `16`, and use `20n - kn` for `17–19`—never guess. |
+| Base-20 Squares & Roots (`0/4`) | 6 (3+ escalation) | Re-teach (`0002`) + Repair drill (`0003`) | Use `(20 ± k)² = 400 ± 40k + k²`; check `25² = 625` to separate roots ending in `4` vs `6` (`√576 = 24`). |
+| Co-Prime & Prime Check (`1/3`) | 3 (3+ escalation) | Re-teach (`0002`) + Divisibility (`0004`) | Co-prime tests `HCF = 1` on the pair (neither needs to be prime); check `÷3` and `÷7` before calling a number prime. |
+| Halving / `×50` / Cancellation | 5 (2+ escalation) | Repair drill (`0003`) | Halve first for `×50` (`38×50 = 1900`) and `1/16` (`12.5% ÷ 2 = 6.25%`); cancel numerator/denominator before multiplying. |

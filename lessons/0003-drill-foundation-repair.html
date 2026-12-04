@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drill 0003: Foundation Repair (Tables, Squares, Anchors &amp; Co-Primes)</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="container">
+  <div id="prep-app"></div>
+  <footer>
+    <!-- VERIFIED: all 12 answers dual-computed & distractor-checked 2026-12-02 -->
+    <p>CEN 08/2026 Targeted Repair Drill · Complete <a href="./0002-teach-foundation-recovery.html">Lesson 0002</a> first · Unseen variants only · Auto-saves via <code>scripts/prep_server.py</code>.</p>
+    <div class="nav-links">
+      <a href="./0002-teach-foundation-recovery.html">← Lesson 0002: Foundation Recovery</a>
+      <a href="../reference/foundation-recovery.html">Recovery Cheat Sheet</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/prep-engine.js"></script>
+<script>
+const QUESTIONS = [
+  // ── Table Recall (benchmark 5 s) — unseen variants ──
+  // VERIFIED: 10*6+4*6 = 60+24 = 84; 2*42 = 84 (2026-12-02)
+  { id: 1, tp: 'Table Recall', bm: 5, q: '14 × 6 = ?', opts: ['78', '82', '84', '92'], ans: '84', m: '10×6 + 4×6 = 60 + 24 = 84 (or double 7×6 = 42×2 = 84)' },
+  // VERIFIED: 2*(8*8) = 128; 10*8+6*8 = 80+48 = 128 (2026-12-02)
+  { id: 2, tp: 'Table Recall', bm: 5, q: '16 × 8 = ?', opts: ['118', '124', '128', '138'], ans: '128', m: 'Double 8×8 = 64×2 = 128 (or 80 + 48 = 128)' },
+  // VERIFIED: 20*7-3*7 = 140-21 = 119; 70+49 = 119 (2026-12-02)
+  { id: 3, tp: 'Table Recall', bm: 5, q: '17 × 7 = ?', opts: ['109', '117', '119', '129'], ans: '119', m: '20×7 − 3×7 = 140 − 21 = 119 (or 70 + 49 = 119)' },
+  // VERIFIED: 20*6-6 = 120-6 = 114; 60+54 = 114 (2026-12-02)
+  { id: 4, tp: 'Table Recall', bm: 5, q: '19 × 6 = ?', opts: ['104', '112', '114', '124'], ans: '114', m: '20×6 − 6 = 120 − 6 = 114 (or 60 + 54 = 114)' },
+
+  // ── Squares & Roots (benchmark 8 s) — unseen variants ──
+  // VERIFIED: 17*17 = (20-3)^2 = 400-120+9 = 289 (2026-12-02)
+  { id: 5, tp: 'Squares & Roots', bm: 8, q: '√289 = ?', opts: ['13', '17', '23', '27'], ans: '17', m: 'Between 15² (225) and 20² (400), ends in 9 → 17 (check: 400 − 120 + 9 = 289)' },
+  // VERIFIED: 22*22 = (20+2)^2 = 400+80+4 = 484; <25^2(625) (2026-12-02)
+  { id: 6, tp: 'Squares & Roots', bm: 8, q: '√484 = ?', opts: ['18', '22', '24', '28'], ans: '22', m: 'Between 20² (400) and 25² (625), ends in 4 → 22 (not 28, since 484 < 625)' },
+  // VERIFIED: (20-6)^2 = 400-240+36 = 196; 14*14 = 196 (2026-12-02)
+  { id: 7, tp: 'Squares & Roots', bm: 8, q: '14² = ?', opts: ['176', '186', '196', '216'], ans: '196', m: '(20−6)² = 400 − 240 + 36 = 196 (or 140 + 56 = 196)' },
+
+  // ── Fraction ↔ % (benchmark 10 s) — unseen variants ──
+  // VERIFIED: 5*6.25% = 31.25%; 500/16 = 125/4 = 31.25% (2026-12-02)
+  { id: 8, tp: 'Fraction ↔ %', bm: 10, q: '5/16 as an exact percentage?', opts: ['28.25%', '31.25%', '33.75%', '36.25%'], ans: '31.25%', m: '1/16 = 6.25% → 5 × 6.25% = 31.25% (or 25% + 6.25%)' },
+  // VERIFIED: 490/7 = 70; 70*7 = 490 (2026-12-02)
+  { id: 9, tp: 'Fraction ↔ %', bm: 10, q: '14.28% (1/7) of 490 = ?', opts: ['60', '65', '70', '75'], ans: '70', m: '14.28% = 1/7 → 490 ÷ 7 = 70' },
+
+  // ── Fast Multipliers (benchmark 12 s) — unseen variant ──
+  // VERIFIED: (62/2)*100 = 3100; 60*50+2*50 = 3100 (2026-12-02)
+  { id: 10, tp: 'Fast Multipliers', bm: 12, q: '62 × 50 = ?', opts: ['2900', '3050', '3100', '3200'], ans: '3100', m: 'Halve 62 → 31, append 00 → 3100' },
+
+  // ── Cancellation & Ratio (benchmark 20 s) — unseen variant ──
+  // VERIFIED: (28/7)*15 = 4*15 = 60; 420/7 = 60 (2026-12-02)
+  { id: 11, tp: 'Cancellation & Ratio', bm: 20, q: '(28 × 15) ÷ 7 = ?', opts: ['45', '56', '60', '64'], ans: '60', m: 'Cancel 28 ÷ 7 = 4 first → 4 × 15 = 60' },
+
+  // ── Number Rules (benchmark 15 s) — unseen variant ──
+  // VERIFIED: 12=2^2*3, 35=5*7, gcd(12,35)=1 (2026-12-02)
+  { id: 12, tp: 'Number Rules', bm: 15, q: 'Are 12 and 35 co-prime?', opts: ['Yes, their HCF = 1', 'Yes, their diff is 23', 'No, 12 is composite', 'No, neither is prime'], ans: 'Yes, their HCF = 1', m: '12 = 2²×3 and 35 = 5×7 share no common prime factor → HCF = 1 → co-prime pair.' },
+];
+
+RRBPrepEngine.init({
+  mode: 'drill',
+  topicSlug: 'foundation-repair',
+  title: 'Drill 0003: Foundation Repair',
+  subtitle: '12 Unseen Variants · Pivot Recovery Before Speed · Topic Benchmarks',
+  passPct: 0.8,
+  questions: QUESTIONS,
+  nextStepPass: 'Foundation repair proficiency met (≥10/12 within benchmarks)! Schedule a cold Foundation Independence check (assess) in your next session and unlock Day 4 Part 2 (Rapid LCM & HCF).',
+  nextStepFail: 'Keep missed sub-skills in-remediation; review reference/foundation-recovery.html and isolate only the missed strand before moving to LCM/HCF.',
+});
+</script>
+</body>
+</html>

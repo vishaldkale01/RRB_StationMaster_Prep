@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 0004: Divisibility Rules &amp; Prime Elimination (Day 4 Part 1)</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="lesson-tag">TEACH · Day 4 Part 1 (Parallel Independent Track)</span>
+    <h1>Divisibility Rules (2, 3, 4, 5, 6, 8, 9, 11) &amp; Prime Checks</h1>
+    <p class="subtitle">Zero 12–20 tables needed: classify large numbers and eliminate fake primes using digit sums, tail digits, and co-prime pairs.</p>
+  </header>
+
+  <div class="callout warning">
+    <div class="callout-title">Why This Matters on CEN 08/2026</div>
+    <p style="margin:0">In <a href="../deep-research-report%20(1).md">2020 NTPC papers</a>, Number System and HCF/LCM made up <strong>16 questions</strong>. Divisibility rules let you spot missing digits (<code>5*62 ÷ 9</code>), eliminate non-multiples in seconds, and never fall for prime traps like <code>87</code> (<code>8+7=15 ⇒ ÷3</code>). Best of all, this works <em>now</em> while your 12–20 tables repair in parallel.</p>
+  </div>
+
+  <h2>1. Core Invariants (Four Families, Not Nine Separate Tricks)</h2>
+  <p>Per <em>NCERT Class 6 Mathematics, Ch. 3 ("Playing with Numbers")</em>, every standard divisibility test reduces to place-value remainders:</p>
+  <ul>
+    <li><strong>Tail Digits (<code>2, 4, 8</code>):</strong> Since <code>10</code> is divisible by <code>2</code>, <code>100</code> by <code>4</code>, and <code>1000</code> by <code>8</code>, only the <strong>last 1 digit (÷2), last 2 digits (÷4), or last 3 digits (÷8)</strong> ever matter.</li>
+    <li><strong>Digit Sum (<code>3, 9</code>):</strong> Since <code>10 = 9 + 1</code>, every power of 10 leaves remainder <code>1</code> when divided by <code>3</code> or <code>9</code>. Just add the digits! (This immediately fixes prime errors like <code>87</code>: <code>8+7=15 ⇒ 3×29</code>.)</li>
+    <li><strong>Alternating Sum (<code>11</code>):</strong> Compare the sum of digits in odd positions (from the right) vs even positions. If their difference is <code>0</code> or a multiple of <code>11</code>, the whole number divides by <code>11</code>.</li>
+    <li><strong>Co-Prime Product Rule (<code>6, 12, 36</code>):</strong> A number is divisible by <code>a × b</code> <em>only when</em> <code>a</code> and <code>b</code> are <strong>co-prime</strong> (<code>HCF(a,b) = 1</code>). Check <code>6</code> via <code>2 &amp; 3</code>, and <code>12</code> via <code>3 &amp; 4</code> — never <code>2 &amp; 6</code>!</li>
+  </ul>
+
+  <div class="rule-grid">
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 1: Missing Digit (÷9) &amp; ÷11</div>
+      <div class="rule-desc">
+        <strong>(a)</strong> Find smallest digit <code>*</code> so <code>7*43</code> is divisible by <code>9</code>:<br>
+        Sum = <code>7 + * + 4 + 3 = 14 + *</code>. Next multiple of <code>9</code> is <code>18</code> → <code>* = <strong>4</strong></code>.<br><br>
+        <strong>(b)</strong> Check <code>814 ÷ 11</code>:<br>
+        Odd places (right): <code>4 + 8 = 12</code>; Even place: <code>1</code>. Difference = <code>12 − 1 = <strong>11</strong></code> → divisible!
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">Worked Example 2: Prime Sieve (2, 3, 5, 7) &amp; Co-Prime Trap</div>
+      <div class="rule-desc">
+        <strong>(a)</strong> Is <code>119</code> prime? Skip <code>2, 5</code>; digit sum <code>1+1+9 = 11</code> (not ÷3). Test <code>7</code>: <code>119 = 70 + 49 = 7 × 17</code> → <strong>composite</strong>.<br><br>
+        <strong>(b)</strong> Why can a number pass <code>÷4</code> and <code>÷6</code> yet fail <code>÷24</code>?<br>
+        Example: <code>12</code> passes both <code>4</code> and <code>6</code>, because <code>HCF(4,6) = 2 ≠ 1</code>. Always pick co-prime factors (<code>3 &amp; 8</code> for 24).
+      </div>
+    </div>
+  </div>
+
+  <h2>2. Check Your Grasp (5 Timed Unseen Questions)</h2>
+  <p>Apply the exact invariant for each family (benchmark: <code>15 s</code> per check per <a href="../NOTES.md">CEN 08/2026 rules</a>).</p>
+  <div id="prep-app"></div>
+
+  <footer>
+    <!-- VERIFIED: all 5 answers dual-computed & distractor-checked 2026-12-02 -->
+    <p>Sources: NCERT Class 6 Ch. 3 ("Playing with Numbers") · <a href="../CEN_08_2026_StationMaster.pdf">CEN 08/2026 Para 15.1</a> · <a href="../reference/divisibility-rules.html">Divisibility Cheat Sheet</a></p>
+    <p><em>Questions on any rule? Ask the coach in chat — Day 4 Part 2 (Rapid LCM &amp; HCF) unlocks once Repair Drill 0003 clears.</em></p>
+    <div class="nav-links">
+      <a href="../reference/divisibility-rules.html">Divisibility Cheat Sheet</a>
+      <a href="./0003-drill-foundation-repair.html">Foundation Repair Drill 0003 →</a>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/prep-engine.js"></script>
+<script>
+const QUESTIONS = [
+  // VERIFIED: 5+5+6+2=18 (divisible by 9); 5562/9=618 (2026-12-02)
+  { id: 1, tp: 'Divisibility (3 & 9)', bm: 15, q: 'Which digit * makes 5*62 divisible by 9?', opts: ['3', '4', '5', '7'], ans: '5', m: 'Digit sum = 5 + * + 6 + 2 = 13 + *. Next multiple of 9 is 18 → * = 5 (check: 5562 ÷ 9 = 618).' },
+  // VERIFIED: 312/8=39 (6312/8=789); 412/8=51.5, 228/8=28.5, 418/8=52.25 (2026-12-02)
+  { id: 2, tp: 'Divisibility (4 & 8)', bm: 15, q: 'Which number is divisible by 8?', opts: ['3412', '5228', '6312', '7418'], ans: '6312', m: 'Check last 3 digits ÷ 8: 312 = 240 + 72 = 8 × 39 → 6312 is divisible by 8. (412, 228, 418 leave remainders.)' },
+  // VERIFIED: 3927: (7+9)-(2+3)=11 (3927/11=357); 2718->12, 4815->8, 6142->7 (2026-12-02)
+  { id: 3, tp: 'Divisibility (11)', bm: 15, q: 'Which number is divisible by 11?', opts: ['2718', '3927', '4815', '6142'], ans: '3927', m: 'For 3927: odd places (7+9=16) − even places (2+3=5) = 11 → divisible by 11 (3927 = 11 × 357).' },
+  // VERIFIED: 3*4=12 and gcd(3,4)=1; gcd(2,6)=2, gcd(2,4)=2, gcd(2,8)=2 (2026-12-02)
+  { id: 4, tp: 'Co-Prime Rule', bm: 15, q: 'Which pair of tests proves a number is divisible by 12?', opts: ['Divisible by 3 and 4', 'Divisible by 2 and 6', 'Divisible by 2 and 4', 'Divisible by 2 and 8'], ans: 'Divisible by 3 and 4', m: 'Factors must be co-prime (HCF = 1): 3 × 4 = 12 with HCF(3,4) = 1. (18 passes 2 & 6 yet is not ÷12.)' },
+  // VERIFIED: 73 not div by 2,3,5,7 (sqrt(73)<9); 51=3*17, 57=3*19, 91=7*13 (2026-12-02)
+  { id: 5, tp: 'Prime Check (≤ √N)', bm: 15, q: 'Which number below is prime?', opts: ['51', '57', '73', '91'], ans: '73', m: '51 (5+1=6 → 3×17), 57 (5+7=12 → 3×19), 91 (70+21 → 7×13). Testing 73 against 2, 3, 5, 7 leaves remainder → 73 is prime.' },
+];
+
+RRBPrepEngine.init({
+  mode: 'teach',
+  topicSlug: 'divisibility-rules',
+  title: 'Lesson 0004: Divisibility Rules Quiz',
+  subtitle: '5 Unseen Checks · Digit Sums, Tail Digits & Co-Prime Composite Rule',
+  passPct: 0.8,
+  questions: QUESTIONS,
+  nextStepPass: 'Divisibility rules immediate proficiency met! Complete Drill 0003 to unlock Rapid LCM & HCF (Day 4 Part 2).',
+  nextStepFail: 'Review reference/divisibility-rules.html and re-attempt this 5Q check focusing on the missed family.',
+});
+</script>
+</body>
+</html>

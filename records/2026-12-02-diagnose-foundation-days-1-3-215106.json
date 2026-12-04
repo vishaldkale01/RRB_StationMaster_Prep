@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "timestamp": "2026-12-02T16:21:06.244Z",
+  "mode": "diagnose",
+  "topicSlug": "foundation-days-1-3",
+  "title": "Foundation Diagnostic (Days 1–3)",
+  "score": 8,
+  "total": 24,
+  "accuracyPct": 33,
+  "gateThreshold": 20,
+  "proficiencyMet": false,
+  "passedAccuracy": false,
+  "passedSpeed": true,
+  "avgTimeSec": 6.94,
+  "overBenchmarkCount": 6,
+  "topicBreakdown": [
+    {
+      "topic": "Table Recall",
+      "correct": 0,
+      "total": 6,
+      "avgSec": 7.1,
+      "benchmarkSec": 5
+    },
+    {
+      "topic": "Number Rules",
+      "correct": 1,
+      "total": 3,
+      "avgSec": 6.9,
+      "benchmarkSec": 15
+    },
+    {
+      "topic": "Fast Multipliers",
+      "correct": 3,
+      "total": 4,
+      "avgSec": 12.5,
+      "benchmarkSec": 12
+    },
+    {
+      "topic": "Cancellation & Ratio",
+      "correct": 2,
+      "total": 3,
+      "avgSec": 5,
+      "benchmarkSec": 20
+    },
+    {
+      "topic": "Squares & Roots",
+      "correct": 0,
+      "total": 4,
+      "avgSec": 5.6,
+      "benchmarkSec": 8
+    },
+    {
+      "topic": "Fraction ↔ %",
+      "correct": 2,
+      "total": 4,
+      "avgSec": 4,
+      "benchmarkSec": 10
+    }
+  ],
+  "weakTopics": [
+    "Table Recall",
+    "Number Rules",
+    "Fast Multipliers",
+    "Cancellation & Ratio",
+    "Squares & Roots",
+    "Fraction ↔ %"
+  ],
+  "errorCounts": {
+    "Time collapse": 1,
+    "Rule gap": 14,
+    "Calculation slip": 1
+  },
+  "errors": [
+    {
+      "id": 4,
+      "topic": "Table Recall",
+      "question": "13 × 9 = ?",
+      "chosen": "121",
+      "correctAnswer": "117",
+      "timeSec": 5.85,
+      "benchmarkSec": 5,
+      "category": "Time collapse",
+      "reasoning": ""
+    },
+    {
+      "id": 23,
+      "topic": "Number Rules",
+      "question": "Are 15 and 28 co-prime?",
+      "chosen": "No, neither is prime",
+      "correctAnswer": "Yes, their HCF = 1",
+      "timeSec": 11.33,
+      "benchmarkSec": 15,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 5,
+      "topic": "Table Recall",
+      "question": "16 × 9 = ?",
+      "chosen": "136",
+      "correctAnswer": "144",
+      "timeSec": 4.09,
+      "benchmarkSec": 5,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 6,
+      "topic": "Table Recall",
+      "question": "19 × 8 = ?",
+      "chosen": "142",
+      "correctAnswer": "152",
+      "timeSec": 8.49,
+      "benchmarkSec": 5,
+      "category": "Calculation slip",
+      "reasoning": ""
+    },
+    {
+      "id": 3,
+      "topic": "Table Recall",
+      "question": "18 × 7 = ?",
+      "chosen": "142",
+      "correctAnswer": "126",
+      "timeSec": 10.61,
+      "benchmarkSec": 5,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 2,
+      "topic": "Table Recall",
+      "question": "17 × 8 = ?",
+      "chosen": "126",
+      "correctAnswer": "136",
+      "timeSec": 9.14,
+      "benchmarkSec": 5,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 13,
+      "topic": "Fast Multipliers",
+      "question": "38 × 50 = ?",
+      "chosen": "2000",
+      "correctAnswer": "1900",
+      "timeSec": 6.05,
+      "benchmarkSec": 12,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 9,
+      "topic": "Squares & Roots",
+      "question": "19² = ?",
+      "chosen": "371",
+      "correctAnswer": "361",
+      "timeSec": 12.33,
+      "benchmarkSec": 8,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 7,
+      "topic": "Squares & Roots",
+      "question": "16² = ?",
+      "chosen": "236",
+      "correctAnswer": "256",
+      "timeSec": 4.17,
+      "benchmarkSec": 8,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 16,
+      "topic": "Fraction ↔ %",
+      "question": "1/16 as an exact percentage?",
+      "chosen": "7.25%",
+      "correctAnswer": "6.25%",
+      "timeSec": 6.4,
+      "benchmarkSec": 10,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 1,
+      "topic": "Table Recall",
+      "question": "14 × 7 = ?",
+      "chosen": "105",
+      "correctAnswer": "98",
+      "timeSec": 4.36,
+      "benchmarkSec": 5,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 8,
+      "topic": "Squares & Roots",
+      "question": "18² = ?",
+      "chosen": "314",
+      "correctAnswer": "324",
+      "timeSec": 3.6,
+      "benchmarkSec": 8,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 18,
+      "topic": "Fraction ↔ %",
+      "question": "14.28% (1/7) of 350 = ?",
+      "chosen": "42",
+      "correctAnswer": "50",
+      "timeSec": 2.44,
+      "benchmarkSec": 10,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 22,
+      "topic": "Number Rules",
+      "question": "Which number is prime?",
+      "chosen": "87",
+      "correctAnswer": "83",
+      "timeSec": 3.5,
+      "benchmarkSec": 15,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 19,
+      "topic": "Cancellation & Ratio",
+      "question": "(21 × 16) ÷ 7 = ?",
+      "chosen": "56",
+      "correctAnswer": "48",
+      "timeSec": 6.89,
+      "benchmarkSec": 20,
+      "category": "Rule gap",
+      "reasoning": ""
+    },
+    {
+      "id": 10,
+      "topic": "Squares & Roots",
+      "question": "√576 = ?",
+      "chosen": "26",
+      "correctAnswer": "24",
+      "timeSec": 2.29,
+      "benchmarkSec": 8,
+      "category": "Rule gap",
+      "reasoning": ""
+    }
+  ],
+  "mastery": {
+    "proficiency": "NOT MET",
+    "independence": "Not yet assessed (requires separate cold session + explanation)",
+    "retention": "Pending spaced review (+1, +3, +7, +14 days)"
+  },
+  "recommendation": "Flag missed foundation strands in-remediation; pair a targeted 10-min repair drill with Day 4 (Divisibility Rules, LCM & HCF).",
+  "scheduleReview": false,
+  "markdownReport": "# DIAGNOSE: Foundation Diagnostic (Days 1–3)\n\nDate: 2026-12-02\nScore: 8/24 (33%) — Proficiency: NOT MET (Accuracy FAIL, Speed PASS)\nTime profile: avg 6.94s; 6/24 items over topic benchmark\n\n## Topic Breakdown\n| Topic | Score | Avg Time | Target |\n|:---|:---:|:---:|:---:|\n| Table Recall | 0/6 | 7.1 s | 5 s |\n| Number Rules | 1/3 | 6.9 s | 15 s |\n| Fast Multipliers | 3/4 | 12.5 s | 12 s |\n| Cancellation & Ratio | 2/3 | 5 s | 20 s |\n| Squares & Roots | 0/4 | 5.6 s | 8 s |\n| Fraction ↔ % | 2/4 | 4 s | 10 s |\n\n## Error Breakdown (Learner Reasoning)\n- 1 × Time collapse\n- 14 × Rule gap\n- 1 × Calculation slip\n\n- [Table Recall] `13 × 9 = ?` | Picked `121`, Ans `117` (5.85s/5s) → **Time collapse**\n- [Number Rules] `Are 15 and 28 co-prime?` | Picked `No, neither is prime`, Ans `Yes, their HCF = 1` (11.33s/15s) → **Rule gap**\n- [Table Recall] `16 × 9 = ?` | Picked `136`, Ans `144` (4.09s/5s) → **Rule gap**\n- [Table Recall] `19 × 8 = ?` | Picked `142`, Ans `152` (8.49s/5s) → **Calculation slip**\n- [Table Recall] `18 × 7 = ?` | Picked `142`, Ans `126` (10.61s/5s) → **Rule gap**\n- [Table Recall] `17 × 8 = ?` | Picked `126`, Ans `136` (9.14s/5s) → **Rule gap**\n- [Fast Multipliers] `38 × 50 = ?` | Picked `2000`, Ans `1900` (6.05s/12s) → **Rule gap**\n- [Squares & Roots] `19² = ?` | Picked `371`, Ans `361` (12.33s/8s) → **Rule gap**\n- [Squares & Roots] `16² = ?` | Picked `236`, Ans `256` (4.17s/8s) → **Rule gap**\n- [Fraction ↔ %] `1/16 as an exact percentage?` | Picked `7.25%`, Ans `6.25%` (6.4s/10s) → **Rule gap**\n- [Table Recall] `14 × 7 = ?` | Picked `105`, Ans `98` (4.36s/5s) → **Rule gap**\n- [Squares & Roots] `18² = ?` | Picked `314`, Ans `324` (3.6s/8s) → **Rule gap**\n- [Fraction ↔ %] `14.28% (1/7) of 350 = ?` | Picked `42`, Ans `50` (2.44s/10s) → **Rule gap**\n- [Number Rules] `Which number is prime?` | Picked `87`, Ans `83` (3.5s/15s) → **Rule gap**\n- [Cancellation & Ratio] `(21 × 16) ÷ 7 = ?` | Picked `56`, Ans `48` (6.89s/20s) → **Rule gap**\n- [Squares & Roots] `√576 = ?` | Picked `26`, Ans `24` (2.29s/8s) → **Rule gap**\n\n## Mastery Status\n- **Immediate Proficiency**: NOT MET\n- **Independent Mastery**: Not yet assessed (requires separate cold session + explanation)\n- **Long-Term Retention**: Pending spaced review (+1, +3, +7, +14 days)\n\n## Recommended Next Step\nFlag missed foundation strands in-remediation; pair a targeted 10-min repair drill with Day 4 (Divisibility Rules, LCM & HCF).\n"
+}
